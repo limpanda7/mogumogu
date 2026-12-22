@@ -27,6 +27,13 @@ const ARTS = {
       <path d="M88 8c6 26 40 38 40 78 0 32-20 56-46 56s-46-22-46-52c0-20 10-32 18-42 2 12 6 18 14 20-4-24 4-46 20-60z" fill="#FF7A2F" {...line} />
       <path d="M86 66c4 16 20 22 20 42 0 18-10 30-24 30s-24-12-24-28c0-12 6-18 10-24 2 8 6 10 10 10-2-12 2-22 8-30z" fill="#FFD43B" {...line} />
     </svg>
+  ),
+  orbs: (
+    <svg viewBox="0 0 160 130">
+      <circle cx="104" cy="58" r="42" fill="#FF5A4F" {...line} />
+      <circle cx="58" cy="92" r="42" fill="#4CC3FF" {...line} />
+      <path d="M36 82q6-16 22-18M82 48q6-16 22-18" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+    </svg>
   )
 }
 
