@@ -1014,6 +1014,8 @@
 
 textarea.feedback-textarea {
   display: block;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .review-modal {
