@@ -98,6 +98,18 @@ export default {
       words: [
         { kanji: '', hiragana: 'うまい', korean: '맛있는', partOfSpeech: 'adjective', level: 'N4', exclude: ['いい', '美味しい', 'おいしい'] }
       ]
+    },
+    {
+      id: 'demon-slayer-007',
+      japanese: '俺は俺の責務を全うする!ここにいる者は誰も死なせない!',
+      korean: '나는 내 책무를 다한다! 여기 있는 사람은 아무도 죽게 두지 않겠다!',
+      character: '렌고쿠 쿄쥬로',
+      ruby: [{ '俺': 'おれ' }, { '責務': 'せきむ' }, { '全': 'まっと' }, { '者': 'もの' }, { '誰': 'だれ' }, { '死': 'し' }],
+      words: [
+        { kanji: '', hiragana: 'ここ', korean: '여기', partOfSpeech: 'noun', level: 'N5', exclude: ['そこ', 'あそこ'] },
+        { kanji: '', hiragana: 'いる', korean: '있다', partOfSpeech: 'verb', level: 'N5', exclude: ['ある', '居る'] },
+        { kanji: '誰', hiragana: 'だれ', korean: '누구', partOfSpeech: 'pronoun', level: 'N5', exclude: ['どなた', '何'] }
+      ]
     }
   ]
 }
