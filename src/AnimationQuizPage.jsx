@@ -2,12 +2,14 @@ import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import JapaneseText from './JapaneseText'
 import { buildOptions, wordKey } from './lineItems'
+import { getOptionScript, OPTION_SCRIPT } from './optionScript'
 import { ANSWER_TYPE, getAnswerType, getReviewIntervalMessage, isNewWord, isWordDueForReview, updateMasteryOnAnswer } from './spacedRepetition'
 import { useSpeech } from './useSpeech'
 
 function Question({ item, isLast, speech, onNext }) {
   const { line } = item
-  const [options] = useState(() => buildOptions(item))
+  const [showKanji] = useState(() => getOptionScript() === OPTION_SCRIPT.KANJI)
+  const [options] = useState(() => buildOptions(item, showKanji))
   const [isNew] = useState(() => isNewWord(item))
   const [isDue] = useState(() => isWordDueForReview(item))
   const [wrongKeys, setWrongKeys] = useState([])
@@ -89,7 +91,7 @@ function Question({ item, isLast, speech, onNext }) {
                 <div className="option-card-inner">
                   <div className="option-card-front">
                     <button onClick={() => handleSelect(option)} className={buttonClass}>
-                      {option.hiragana}
+                      {showKanji ? key : option.hiragana}
                     </button>
                   </div>
                   <div

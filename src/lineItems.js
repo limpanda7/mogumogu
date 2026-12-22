@@ -33,10 +33,17 @@ export const getDistractors = (item) => {
   )
 }
 
-export const buildOptions = (item) => {
+// matchScript: 한자로 보여줄 때 정답만 히라가나(또는 한자)라 티 나지 않도록
+// 정답과 한자 유무가 같은 오답을 우선한다.
+export const buildOptions = (item, matchScript = false) => {
+  const distractors = shuffleArray(getDistractors(item))
+  if (matchScript) {
+    const differs = (word) => Number(Boolean(word.kanji) !== Boolean(item.kanji))
+    distractors.sort((a, b) => differs(a) - differs(b))
+  }
   const options = [item]
   const readings = new Set([item.hiragana])
-  for (const word of shuffleArray(getDistractors(item))) {
+  for (const word of distractors) {
     if (options.length === 4) break
     if (readings.has(word.hiragana)) continue
     readings.add(word.hiragana)

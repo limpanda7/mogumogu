@@ -1430,6 +1430,27 @@ button {
   padding-top: 44px;
 }
 
+.option-script-control {
+  display: flex;
+  gap: 8px;
+}
+
+.option-script-button {
+  padding: 10px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: white;
+  color: #666;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.option-script-button.selected {
+  border-color: #ff8c42;
+  background: #ff8c42;
+  color: white;
+}
+
 .line-character {
   color: #999;
   font-size: 14px;

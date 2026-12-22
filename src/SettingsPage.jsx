@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 import { resetMasteryData } from './spacedRepetition'
+import { getOptionScript, OPTION_SCRIPT, saveOptionScript } from './optionScript'
 import { httpsCallable } from 'firebase/functions'
 import { functions } from './firebase'
 
@@ -8,12 +9,17 @@ const STORAGE_KEY = 'mogumogu_quiz_count'
 const MIN_QUIZ_COUNT = 5
 const MAX_QUIZ_COUNT = 50
 const QUIZ_COUNT_STEP = 5
+const OPTION_SCRIPT_LABELS = [
+  [OPTION_SCRIPT.HIRAGANA, '히라가나'],
+  [OPTION_SCRIPT.KANJI, '한자']
+]
 
 function SettingsPage({ onBack }) {
   const [quizCount, setQuizCount] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
     return saved ? parseInt(saved, 10) : 10
   })
+  const [optionScript, setOptionScript] = useState(getOptionScript)
   const [showFeedbackModal, setShowFeedbackModal] = useState(false)
   const [feedbackTitle, setFeedbackTitle] = useState('')
   const [feedbackContent, setFeedbackContent] = useState('')
@@ -33,6 +39,11 @@ function SettingsPage({ onBack }) {
     if (quizCount < MAX_QUIZ_COUNT) {
       setQuizCount(prev => Math.min(MAX_QUIZ_COUNT, prev + QUIZ_COUNT_STEP))
     }
+  }
+
+  const handleOptionScriptChange = (script) => {
+    saveOptionScript(script)
+    setOptionScript(script)
   }
 
   const handleResetMasteryData = () => {
@@ -103,6 +114,21 @@ function SettingsPage({ onBack }) {
                 >
                   +
                 </button>
+              </div>
+            </div>
+            <div className="settings-item-simple">
+              <span className="settings-label">명대사 퀴즈 보기</span>
+              <div className="option-script-control">
+                {OPTION_SCRIPT_LABELS.map(([script, label]) => (
+                  <button
+                    key={script}
+                    onClick={() => handleOptionScriptChange(script)}
+                    className={`option-script-button ${optionScript === script ? 'selected' : ''}`}
+                    aria-pressed={optionScript === script}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
             </div>
             <div className="settings-item-simple">
