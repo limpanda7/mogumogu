@@ -53,16 +53,6 @@ export default {
     },
     {
       id: 'demon-slayer-004',
-      japanese: '俺はできる奴だ',
-      korean: '나는 할 수 있는 녀석이다',
-      character: '카마도 탄지로',
-      ruby: [{ '俺': 'おれ' }, { '奴': 'やつ' }],
-      words: [
-        { kanji: '', hiragana: 'できる', korean: '할 수 있다', partOfSpeech: 'verb', level: 'N5', exclude: ['する', 'やる'] }
-      ]
-    },
-    {
-      id: 'demon-slayer-005',
       japanese: '失っても失っても生きていくしかない',
       korean: '잃어도, 잃어도 살아갈 수밖에 없어',
       character: '카마도 탄지로',
@@ -79,6 +69,24 @@ export default {
         },
         { kanji: '', hiragana: 'しか', korean: '~밖에', partOfSpeech: 'particle', level: 'N4', exclude: ['より'] },
         { kanji: '', hiragana: 'ない', korean: '없다', partOfSpeech: 'adjective', level: 'N5' }
+      ]
+    },
+    {
+      id: 'demon-slayer-005',
+      japanese: '弱き人を助けることは強く生まれた者の責務です',
+      korean: '약한 사람을 돕는 것은 강하게 태어난 자의 책무입니다',
+      character: '렌고쿠 루카',
+      ruby: [{ '弱': 'よわ' }, { '人': 'ひと' }, { '助': 'たす' }, { '強': 'つよ' }, { '生': 'う' }, { '者': 'もの' }, { '責務': 'せきむ' }],
+      words: [
+        {
+          kanji: '生まれる', hiragana: 'うまれる', surface: '生まれた', korean: '태어나다', partOfSpeech: 'verb', level: 'N4',
+          surfaceKorean: '태어난',
+          choices: [
+            { kanji: '忘れた', hiragana: 'わすれた', ruby: [{ '忘': 'わす' }], korean: '잊은' },
+            { kanji: '疲れた', hiragana: 'つかれた', ruby: [{ '疲': 'つか' }], korean: '지친' },
+            { kanji: '遅れた', hiragana: 'おくれた', ruby: [{ '遅': 'おく' }], korean: '늦은' }
+          ]
+        }
       ]
     },
     {
