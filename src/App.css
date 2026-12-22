@@ -505,8 +505,11 @@
   font-size: 30px;
   line-height: 1.75;
   text-align: center;
+  min-width: 0;
+  max-width: 100%;
   text-wrap: balance;
   word-break: auto-phrase;
+  overflow-wrap: anywhere;
 }
 
 .line-text.medium { font-size: 25px; }
@@ -530,7 +533,7 @@
 
 .line-text .highlighted-word {
   color: var(--accent-text);
-  font-size: 1.35em;
+  font-size: 1.2em;
 }
 
 .options {
