@@ -2,6 +2,7 @@ export default {
   id: 'slam-dunk',
   name: '슬램덩크',
   nameJapanese: 'スラムダンク',
+  cover: { color: '#3F62F2', ink: '#FFFFFF', art: 'ball' },
   lines: [
     {
       id: 'slam-dunk-001',

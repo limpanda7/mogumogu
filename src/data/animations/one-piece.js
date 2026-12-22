@@ -2,6 +2,7 @@ export default {
   id: 'one-piece',
   name: '원피스',
   nameJapanese: 'ワンピース',
+  cover: { color: '#FFC629', ink: '#17171C', art: 'waves' },
   lines: [
     {
       id: 'one-piece-001',

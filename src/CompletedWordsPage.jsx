@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import './App.css'
 import JapaneseText from './JapaneseText'
+import PageHeader from './PageHeader'
+import RiceBall from './RiceBall'
 import { allAnimationItems, wordKey } from './lineItems'
 import { getAllWordsByInterval } from './spacedRepetition'
 import { useSpeech } from './useSpeech'
@@ -23,50 +24,41 @@ function CompletedWordsPage({ onBack }) {
   }
 
   return (
-    <div className="app">
-      <div className="main-container page-enter">
-        <div className="main-content" style={{ position: 'relative' }}>
-          <button onClick={onBack} className="back-chevron-button">
-            <span className="chevron-icon"></span>
-          </button>
-          <h1 className="main-title">
-            <span className="title-emoji">🍙</span>
-            공부한 단어
-            <span className="title-emoji">🍙</span>
-          </h1>
-          <p className="hint-text">터치해서 뒤집어보세요!</p>
+    <div className="screen">
+      <PageHeader title="공부한 단어" onBack={onBack} />
 
-          {intervalGroups.length === 0 && <div className="empty-message">학습한 단어가 없습니다.</div>}
-          {intervalGroups.map(group => (
-            <div key={group.interval} style={{ marginBottom: '30px' }}>
-              <h2 className="result-section-title" style={{ marginBottom: '15px' }}>
-                {group.label} 복습 ({group.words.length}개)
-              </h2>
-              <div className="words-grid">
-                {group.words.map(word => (
-                  <div
-                    key={word.quizId}
-                    className={`word-card-container ${selectedWord === word ? 'flipped' : ''}`}
-                    onClick={() => handleCardClick(word)}
-                  >
-                    <div className="word-card">
-                      <div className="word-card-front">
-                        <div className="word-card-kanji">{wordKey(word)}</div>
-                      </div>
-                      <div className="word-card-back">
-                        <div className="word-card-kanji">
-                          <JapaneseText text={wordKey(word)} ruby={word.exampleRuby} />
-                        </div>
-                        <div className="word-card-korean">{word.korean}</div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+      {intervalGroups.length === 0 ? (
+        <div className="greeting">
+          <RiceBall size={92} mood="think" />
+          <p>아직 공부한 단어가 없어.<br />명대사부터 풀어보자!</p>
         </div>
-      </div>
+      ) : (
+        <p className="page-hint">카드를 누르면 뜻과 발음이 나와요.</p>
+      )}
+
+      {intervalGroups.map(group => (
+        <section key={group.interval} className="word-group">
+          <h2>{group.label} 복습 <small>{group.words.length}개</small></h2>
+          <div className="word-cards">
+            {group.words.map(word => {
+              const isOpen = selectedWord === word
+              return (
+                <button
+                  key={word.quizId}
+                  onClick={() => handleCardClick(word)}
+                  className={`word-card ${isOpen ? 'open' : ''}`}
+                  aria-expanded={isOpen}
+                >
+                  <b lang="ja">
+                    {isOpen ? <JapaneseText text={wordKey(word)} ruby={word.exampleRuby} /> : wordKey(word)}
+                  </b>
+                  {isOpen && <span>{word.korean}</span>}
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      ))}
     </div>
   )
 }

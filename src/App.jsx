@@ -5,7 +5,6 @@ import AnimationQuizPage from './AnimationQuizPage'
 import ResultPage from './ResultPage'
 import CompletedWordsPage from './CompletedWordsPage'
 import SettingsPage from './SettingsPage'
-import LearnedWordsCounter from './LearnedWordsCounter'
 import AppReviewModal from './AppReviewModal'
 import { getAnimationItems } from './lineItems'
 import { createSession } from './lineQuiz'
@@ -45,7 +44,6 @@ function App() {
 
   return (
     <>
-      <LearnedWordsCounter />
       {screen === SCREEN.HOME && (
         <HomePage
           onSelectAnimation={handleSelectAnimation}

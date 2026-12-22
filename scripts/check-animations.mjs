@@ -17,6 +17,7 @@ const checkId = (id) => {
 for (const animation of animations) {
   checkId(animation.id)
   if (!animation.name || !animation.nameJapanese) errors.push(`${animation.id}: 이름이 비어 있음`)
+  if (!animation.cover?.color || !animation.cover?.ink) errors.push(`${animation.id}: cover(표지 색)가 없음`)
   const texts = new Set()
 
   for (const line of animation.lines) {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import './App.css'
+import PageHeader from './PageHeader'
 import { resetMasteryData } from './spacedRepetition'
 import { getOptionScript, OPTION_SCRIPT, saveOptionScript } from './optionScript'
 import { httpsCallable } from 'firebase/functions'
@@ -79,77 +79,36 @@ function SettingsPage({ onBack }) {
   }
 
   return (
-    <div className="app">
-      <div className="main-container page-enter">
-        <div className="main-content" style={{ position: 'relative' }}>
-          <button onClick={onBack} className="back-chevron-button">
-            <span className="chevron-icon"></span>
-          </button>
-          <div className="settings-header">
-            <h1 className="settings-title">
-              설정
-            </h1>
-          </div>
+    <div className="screen">
+      <PageHeader title="설정" onBack={onBack} />
 
-          <div className="settings-section">
-            <div className="settings-item-simple">
-              <span className="settings-label">한번에 풀 문제양</span>
-              <div className="quiz-count-control">
-                <button
-                  onClick={handleDecrease}
-                  disabled={quizCount <= MIN_QUIZ_COUNT}
-                  className="quiz-count-button-minus"
-                  aria-label="문제 수 감소"
-                >
-                  −
-                </button>
-                <div className="quiz-count-display">
-                  {quizCount}
-                </div>
-                <button
-                  onClick={handleIncrease}
-                  disabled={quizCount >= MAX_QUIZ_COUNT}
-                  className="quiz-count-button-plus"
-                  aria-label="문제 수 증가"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-            <div className="settings-item-simple">
-              <span className="settings-label">퀴즈 보기 표기</span>
-              <div className="option-script-control">
-                {OPTION_SCRIPT_LABELS.map(([script, label]) => (
-                  <button
-                    key={script}
-                    onClick={() => handleOptionScriptChange(script)}
-                    className={`option-script-button ${optionScript === script ? 'selected' : ''}`}
-                    aria-pressed={optionScript === script}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="settings-item-simple">
+      <div className="settings-list">
+        <div className="settings-item">
+          <span>한 번에 풀 문제 수</span>
+          <div className="stepper">
+            <button onClick={handleDecrease} disabled={quizCount <= MIN_QUIZ_COUNT} aria-label="문제 수 감소">−</button>
+            <output>{quizCount}</output>
+            <button onClick={handleIncrease} disabled={quizCount >= MAX_QUIZ_COUNT} aria-label="문제 수 증가">+</button>
+          </div>
+        </div>
+        <div className="settings-item">
+          <span>퀴즈 보기 표기</span>
+          <div className="segmented">
+            {OPTION_SCRIPT_LABELS.map(([script, label]) => (
               <button
-                onClick={handleResetMasteryData}
-                className="reset-button"
+                key={script}
+                onClick={() => handleOptionScriptChange(script)}
+                aria-pressed={optionScript === script}
               >
-                학습 데이터 초기화
+                {label}
               </button>
-            </div>
-            <div className="settings-item-simple">
-              <button
-                onClick={() => setShowFeedbackModal(true)}
-                className="feedback-button"
-              >
-                의견보내기
-              </button>
-            </div>
+            ))}
           </div>
         </div>
       </div>
+
+      <button onClick={() => setShowFeedbackModal(true)} className="ink-button">의견 보내기</button>
+      <button onClick={handleResetMasteryData} className="text-button danger">학습 데이터 초기화</button>
 
       {/* 의견보내기 모달 */}
       {showFeedbackModal && (
@@ -193,7 +152,7 @@ function SettingsPage({ onBack }) {
             </div>
             <div className="modal-footer">
               <button
-                className="feedback-submit-button"
+                className="ink-button primary"
                 onClick={handleSendFeedback}
                 disabled={isSending || !feedbackTitle.trim() || !feedbackContent.trim()}
               >
