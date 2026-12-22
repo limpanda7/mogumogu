@@ -3,8 +3,6 @@ import RiceBall from './RiceBall'
 import { sendFeedback } from './feedback'
 
 const PLACEHOLDER = `어떤 애니가 보고 싶으세요?
-왜 좋아하는지, 어떤 장면에서 울고 웃었는지 마음껏 들려주세요.
-
 추천하고 싶은 명대사가 있으면 같이 알려주세요. 한국어로 적어도 괜찮아요!`
 
 // 메일함에서 알아볼 수 있게 첫 줄을 제목으로 쓴다.
@@ -13,7 +11,7 @@ const toTitle = (text) => {
   return `[애니 신청] ${firstLine.length > 30 ? `${firstLine.slice(0, 30)}…` : firstLine}`
 }
 
-// 보고 싶은 애니 신청. 사연을 편하게 쓰도록 형식을 두지 않는다.
+// 보고 싶은 애니 신청. 편하게 쓰도록 형식을 두지 않는다.
 function RequestModal({ onClose }) {
   const [story, setStory] = useState('')
   const [status, setStatus] = useState('editing') // editing | sending | sent
@@ -43,7 +41,7 @@ function RequestModal({ onClose }) {
         <div className="modal-content review-modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
           <RiceBall size={96} mood="happy" />
           <h2>신청 완료!</h2>
-          <p>들려주신 이야기는 꼼꼼히 읽고<br />다음 작품을 고를 때 참고할게요</p>
+          <p>보내주신 신청은<br />다음 작품을 고를 때 참고할게요</p>
           <button onClick={close} className="ink-button primary">책장으로 돌아가기</button>
         </div>
       </div>
@@ -71,7 +69,7 @@ function RequestModal({ onClose }) {
             value={story}
             onChange={(e) => setStory(e.target.value)}
             placeholder={PLACEHOLDER}
-            rows={9}
+            rows={7}
             maxLength={2000}
             disabled={isSending}
           />
