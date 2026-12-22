@@ -34,6 +34,18 @@ const ARTS = {
       <circle cx="58" cy="92" r="42" fill="#4CC3FF" {...line} />
       <path d="M36 82q6-16 22-18M82 48q6-16 22-18" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
     </svg>
+  ),
+  flower: (
+    <svg viewBox="0 0 160 130">
+      <path d="M80 60v80" fill="none" {...line} strokeWidth="8" />
+      <path d="M80 124q6-30 40-30-4 32-40 30zM80 124q-6-30-40-30 4 32 40 30z" fill="#5CC46B" {...line} />
+      <circle cx="80" cy="27" r="18" fill="#fff" {...line} />
+      <circle cx="106" cy="46" r="18" fill="#fff" {...line} />
+      <circle cx="96" cy="76" r="18" fill="#fff" {...line} />
+      <circle cx="64" cy="76" r="18" fill="#fff" {...line} />
+      <circle cx="54" cy="46" r="18" fill="#fff" {...line} />
+      <circle cx="80" cy="54" r="16" fill="#FFD43B" {...line} />
+    </svg>
   )
 }
 
