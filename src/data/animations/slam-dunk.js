@@ -7,6 +7,7 @@ export default {
     {
       id: 'slam-dunk-001',
       japanese: '左手は 添えるだけ',
+      phrases: '左手は |添えるだけ',
       korean: '왼손은 거들 뿐',
       character: '강백호',
       ruby: [{ '左': 'ひだり' }, { '手': 'て' }, { '添': 'そ' }],
@@ -29,6 +30,7 @@ export default {
     {
       id: 'slam-dunk-003',
       japanese: '君達は強い',
+      phrases: '君達は|強い',
       korean: '자네들은 강하다',
       character: '안 감독',
       ruby: [{ '君': 'きみ' }, { '達': 'たち' }, { '強': 'つよ' }],
@@ -40,6 +42,7 @@ export default {
     {
       id: 'slam-dunk-004',
       japanese: '必ず勝利する!',
+      phrases: '必ず|勝利する!',
       korean: '반드시 승리한다!',
       ruby: [{ '必': 'かなら' }, { '勝利': 'しょうり' }],
       words: [
@@ -50,6 +53,7 @@ export default {
     {
       id: 'slam-dunk-005',
       japanese: 'あきらめの悪い男',
+      phrases: 'あきらめの|悪い男',
       korean: '포기를 모르는 남자지',
       character: '정대만',
       ruby: [{ '悪': 'わる' }, { '男': 'おとこ' }],

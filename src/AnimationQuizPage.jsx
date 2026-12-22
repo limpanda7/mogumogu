@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import JapaneseText from './JapaneseText'
+import { getPhrases } from './ruby'
 import RiceBall from './RiceBall'
 import { BackButton } from './PageHeader'
 import { buildOptions, wordKey } from './lineItems'
@@ -17,7 +18,7 @@ function LineText({ item, blank }) {
   const { line } = item
   return (
     <div className={`line-text ${getLineSize(line.japanese)}`} lang="ja">
-      <JapaneseText text={line.japanese} ruby={line.ruby} target={item.surface} blank={blank} />
+      <JapaneseText text={line.japanese} ruby={line.ruby} target={item.surface} blank={blank} phrases={getPhrases(line)} />
     </div>
   )
 }

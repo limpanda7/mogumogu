@@ -7,6 +7,7 @@ export default {
     {
       id: 'demon-slayer-001',
       japanese: '心を燃やせ',
+      phrases: '心を|燃やせ',
       korean: '마음을 불태워라',
       character: '렌고쿠 쿄쥬로',
       ruby: [{ '心': 'こころ' }, { '燃': 'も' }],
@@ -17,6 +18,7 @@ export default {
     {
       id: 'demon-slayer-002',
       japanese: '頑張れ!人は心が原動力だから',
+      phrases: '頑張れ!|人は|心が|原動力だから',
       korean: '힘내! 사람은 마음이 원동력이니까',
       character: '카마도 탄지로',
       ruby: [{ '頑張': 'がんば' }, { '人': 'ひと' }, { '心': 'こころ' }, { '原動力': 'げんどうりょく' }],
@@ -36,6 +38,7 @@ export default {
     {
       id: 'demon-slayer-003',
       japanese: '心はどこまでも強くなれる',
+      phrases: '心は|どこまでも|強く|なれる',
       korean: '마음은 얼마든지 강해질 수 있어',
       character: '카마도 탄지로',
       ruby: [{ '心': 'こころ' }, { '強': 'つよ' }],
@@ -54,6 +57,7 @@ export default {
     {
       id: 'demon-slayer-004',
       japanese: '失っても失っても生きていくしかない',
+      phrases: '失っても|失っても|生きて|いくしか|ない',
       korean: '잃어도, 잃어도 살아갈 수밖에 없어',
       character: '카마도 탄지로',
       ruby: [{ '失': 'うしな' }, { '生': 'い' }],
@@ -74,6 +78,7 @@ export default {
     {
       id: 'demon-slayer-005',
       japanese: '弱き人を助けることは強く生まれた者の責務です',
+      phrases: '弱き|人を|助ける|ことは|強く|生まれた|者の|責務です',
       korean: '약한 사람을 돕는 것은 강하게 태어난 자의 책무입니다',
       character: '렌고쿠 루카',
       ruby: [{ '弱': 'よわ' }, { '人': 'ひと' }, { '助': 'たす' }, { '強': 'つよ' }, { '生': 'う' }, { '者': 'もの' }, { '責務': 'せきむ' }],
@@ -101,10 +106,11 @@ export default {
     },
     {
       id: 'demon-slayer-007',
-      japanese: '俺は俺の責務を全うする!ここにいる者は誰も死なせない!',
-      korean: '나는 내 책무를 다한다! 여기 있는 사람은 아무도 죽게 두지 않겠다!',
+      japanese: 'ここにいる者は誰も死なせない!',
+      phrases: 'ここに|いる|者は|誰も|死なせない!',
+      korean: '여기 있는 사람은 아무도 죽게 두지 않겠다!',
       character: '렌고쿠 쿄쥬로',
-      ruby: [{ '俺': 'おれ' }, { '責務': 'せきむ' }, { '全': 'まっと' }, { '者': 'もの' }, { '誰': 'だれ' }, { '死': 'し' }],
+      ruby: [{ '者': 'もの' }, { '誰': 'だれ' }, { '死': 'し' }],
       words: [
         { kanji: '', hiragana: 'ここ', korean: '여기', partOfSpeech: 'noun', level: 'N5', exclude: ['そこ', 'あそこ'] },
         { kanji: '', hiragana: 'いる', korean: '있다', partOfSpeech: 'verb', level: 'N5', exclude: ['ある', '居る'] },

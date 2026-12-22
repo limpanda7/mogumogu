@@ -19,3 +19,6 @@ export const splitRuby = (text, ruby = []) => {
 // 후리가나를 적용한 읽기 전체
 export const toReading = (text, ruby) =>
   splitRuby(text, ruby).map(segment => segment.reading ?? segment.text).join('')
+
+// 대사를 줄바꿈해도 되는 단위로 나눈다. phrases 형식: '心は|どこまでも|強く|なれる'
+export const getPhrases = (line) => (line.phrases || line.japanese).split('|')

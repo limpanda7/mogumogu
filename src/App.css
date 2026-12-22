@@ -508,14 +508,13 @@
   min-width: 0;
   max-width: 100%;
   text-wrap: balance;
-  word-break: auto-phrase;
   overflow-wrap: anywhere;
 }
 
 .line-text.medium { font-size: 25px; }
 .line-text.long { font-size: 21px; }
 
-.keep-together {
+.phrase {
   white-space: nowrap;
 }
 
@@ -767,6 +766,13 @@
   .answer-panel { min-height: 240px; }
   .options { gap: 12px; margin-top: 16px; }
   .option { min-height: 58px; }
+}
+
+/* 폭이 좁은 화면 */
+@media (max-width: 379px) {
+  .line-text { font-size: 25px; }
+  .line-text.medium { font-size: 20px; }
+  .line-text.long { font-size: 18px; }
 }
 
 /* ---------- 결과 / 공부한 단어 ---------- */

@@ -16,6 +16,7 @@ export default {
     {
       id: 'one-piece-002',
       japanese: 'おまえ、おれの仲間になれ',
+      phrases: 'おまえ、|おれの|仲間に|なれ',
       korean: '너, 내 동료가 되라',
       character: '루피',
       ruby: [{ '仲間': 'なかま' }],
@@ -34,6 +35,7 @@ export default {
     {
       id: 'one-piece-003',
       japanese: '何もなかった!',
+      phrases: '何も|なかった!',
       korean: '아무일도 없었다!',
       character: '조로',
       ruby: [{ '何': 'なに' }],
@@ -53,6 +55,7 @@ export default {
     {
       id: 'one-piece-004',
       japanese: '人はいつ死ぬと思う?',
+      phrases: '人は|いつ|死ぬと|思う?',
       korean: '사람이 언제 죽는다고 생각하나?',
       character: '닥터 히루루크',
       ruby: [{ '人': 'ひと' }, { '死': 'し' }, { '思': 'おも' }],

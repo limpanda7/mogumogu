@@ -1,8 +1,9 @@
 // 애니 명대사 데이터 검사. 사용: npm run check:data
 import { animations } from '../src/data/animations/index.js'
 import { getAnimationItems, getAnswerOption, getDistractors, wordKey } from '../src/lineItems.js'
-import { splitRuby, toReading } from '../src/ruby.js'
+import { getPhrases, splitRuby, toReading } from '../src/ruby.js'
 
+const MAX_PHRASE = 11
 const LEVELS = ['N5', 'N4']
 const KANJI = /[\p{Script=Han}々]/u
 const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u
@@ -30,6 +31,19 @@ for (const animation of animations) {
     if (line.words.length === 0) fail('퀴즈 단어가 없음')
 
     const segments = splitRuby(line.japanese, line.ruby)
+    const phrases = getPhrases(line)
+    if (phrases.join('') !== line.japanese) fail(`phrases "${line.phrases}"가 대사와 다름`)
+    let edge = 0
+    for (const phrase of phrases) {
+      if (phrase.trim().length > MAX_PHRASE) fail(`"${phrase}"가 너무 김. phrases에 | 로 끊을 위치를 적을 것`)
+      if (segments.some(({ text, start }) => start < edge && edge < start + text.length)) fail(`phrases가 후리가나 묶음 중간을 끊음: "${phrase}"`)
+      for (const word of line.words) {
+        const start = line.japanese.indexOf(word.surface || word.kanji || word.hiragana)
+        const length = (word.surface || word.kanji || word.hiragana).length
+        if (start < edge && edge < start + length) fail(`phrases가 문제 단어 중간을 끊음: "${phrase}"`)
+      }
+      edge += phrase.length
+    }
     for (const { text, reading } of segments) {
       if (!reading && KANJI.test(text)) fail(`"${text}"의 후리가나가 없음`)
     }

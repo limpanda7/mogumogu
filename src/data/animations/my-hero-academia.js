@@ -7,6 +7,7 @@ export default {
     {
       id: 'my-hero-academia-001',
       japanese: '君はヒーローになれる',
+      phrases: '君は|ヒーローに|なれる',
       korean: '너는 히어로가 될 수 있다',
       character: '올마이트',
       ruby: [{ '君': 'きみ' }],
@@ -26,6 +27,7 @@ export default {
     {
       id: 'my-hero-academia-002',
       japanese: 'さらに向こうへ！PLUS ULTRA！',
+      phrases: 'さらに|向こうへ！|PLUS ULTRA！',
       korean: '좀 더 먼 곳으로! PLUS ULTRA!',
       ruby: [{ '向': 'む' }],
       words: [
@@ -35,6 +37,7 @@ export default {
     {
       id: 'my-hero-academia-003',
       japanese: '私が来た！',
+      phrases: '私が|来た！',
       korean: '내가 왔다!',
       character: '올마이트',
       ruby: [{ '私': 'わたし' }, { '来': 'き' }],
