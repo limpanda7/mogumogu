@@ -21,6 +21,14 @@ export const ANSWER_TYPE = {
   WRONG: 'wrong' // 오답/모르겠음
 }
 
+// 문제를 보여준 시각부터 걸린 시간으로 정답 타입 판단
+export const getAnswerType = (startedAt) => {
+  const elapsedMs = Date.now() - startedAt
+  if (elapsedMs <= 5000) return ANSWER_TYPE.QUICK
+  if (elapsedMs <= 10000) return ANSWER_TYPE.MODERATE
+  return ANSWER_TYPE.SLOW
+}
+
 // 복습 간격 상수 (밀리초)
 export const REVIEW_INTERVALS = {
   IMMEDIATE: 5 * 60 * 1000, // 5분
@@ -114,6 +122,8 @@ const getWordKey = (word) => {
     // 호환성을 위해 문자열(romaji)도 받을 수 있지만, 이는 권장되지 않음
     return word
   }
+  // 명대사 문제는 대사+단어 단위로 기록
+  if (word.quizId) return word.quizId
   // kanji가 있으면 kanji를, 없으면 hiragana를 키로 사용
   return word.kanji || word.hiragana || word.romaji
 }
@@ -180,38 +190,15 @@ export const updateMasteryOnAnswer = (word, answerType, answerTime = null, isCor
     const currentIntervalType = masteryData.currentInterval || INTERVAL_TYPE.IMMEDIATE
 
     if (currentIntervalType === INTERVAL_TYPE.IMMEDIATE) {
-      // immediate에서 맞추면 (quick이든 moderate이든 slow든) 한 단계 상승 -> short
+      // immediate에서 맞추면 속도와 관계없이 한 단계 상승 -> short
       nextIntervalType = INTERVAL_TYPE.SHORT
-    } else if (currentIntervalType === INTERVAL_TYPE.LONG) {
-      // long에서
-      if (answerType === ANSWER_TYPE.QUICK) {
-        // quick으로 맞추면 extreme (3달)로
-        nextIntervalType = INTERVAL_TYPE.EXTREME
-      } else if (answerType === ANSWER_TYPE.MODERATE) {
-        // moderate로 맞추면 long 유지
-        nextIntervalType = INTERVAL_TYPE.LONG
-      } else if (answerType === ANSWER_TYPE.SLOW) {
-        // slow로 맞추면 long 유지
-        nextIntervalType = INTERVAL_TYPE.LONG
-      } else {
-        // 기본값 (이론적으로는 발생하지 않음)
-        nextIntervalType = INTERVAL_TYPE.LONG
-      }
+    } else if (answerType === ANSWER_TYPE.QUICK) {
+      nextIntervalType = increaseIntervalByTwo(currentIntervalType)
+    } else if (answerType === ANSWER_TYPE.MODERATE) {
+      nextIntervalType = increaseInterval(currentIntervalType)
     } else {
-      // immediate, long 외에서
-      if (answerType === ANSWER_TYPE.SLOW) {
-        // slow로 맞추면 한 단계 상승
-        nextIntervalType = increaseInterval(currentIntervalType)
-      } else if (answerType === ANSWER_TYPE.MODERATE) {
-        // moderate로 맞추면 medium 복습주기 적용
-        nextIntervalType = INTERVAL_TYPE.MEDIUM
-      } else if (answerType === ANSWER_TYPE.QUICK) {
-        // quick으로 맞추면 두 단계 상승
-        nextIntervalType = increaseIntervalByTwo(currentIntervalType)
-      } else {
-        // 기본값 (이론적으로는 발생하지 않음)
-        nextIntervalType = increaseInterval(currentIntervalType)
-      }
+      // slow는 간격 유지 (느리게 맞출수록 복습이 늦어지지 않도록)
+      nextIntervalType = currentIntervalType
     }
   }
 

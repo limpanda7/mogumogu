@@ -1,0 +1,50 @@
+export default {
+  id: 'one-piece',
+  name: '원피스',
+  nameJapanese: 'ワンピース',
+  lines: [
+    {
+      id: 'one-piece-001',
+      japanese: '遅い',
+      korean: '느려.',
+      ruby: [{ '遅': 'おそ' }],
+      words: [
+        { kanji: '遅い', hiragana: 'おそい', korean: '느린, 늦은', partOfSpeech: 'adjective', level: 'N5' }
+      ]
+    },
+    {
+      id: 'one-piece-002',
+      japanese: 'おまえ、おれの仲間になれ',
+      korean: '너, 내 동료가 되라',
+      character: '루피',
+      ruby: [{ '仲間': 'なかま' }],
+      words: [
+        { kanji: '', hiragana: 'なる', surface: 'なれ', korean: '되다', partOfSpeech: 'verb', level: 'N5' }
+      ]
+    },
+    {
+      id: 'one-piece-003',
+      japanese: '何もなかった!',
+      korean: '아무일도 없었다!',
+      character: '조로',
+      ruby: [{ '何': 'なに' }],
+      words: [
+        { kanji: '何', hiragana: 'なに', korean: '무엇', partOfSpeech: 'pronoun', level: 'N5' },
+        { kanji: '', hiragana: 'ない', surface: 'なかった', korean: '없다', partOfSpeech: 'adjective', level: 'N5' }
+      ]
+    },
+    {
+      id: 'one-piece-004',
+      japanese: '人はいつ死ぬと思う?',
+      korean: '사람이 언제 죽는다고 생각하나?',
+      character: '닥터 히루루크',
+      ruby: [{ '人': 'ひと' }, { '死': 'し' }, { '思': 'おも' }],
+      words: [
+        { kanji: '人', hiragana: 'ひと', korean: '사람', partOfSpeech: 'noun', level: 'N5', exclude: ['一人', '二人'] },
+        { kanji: '', hiragana: 'いつ', korean: '언제', partOfSpeech: 'pronoun', level: 'N5' },
+        { kanji: '死ぬ', hiragana: 'しぬ', korean: '죽다', partOfSpeech: 'verb', level: 'N5' },
+        { kanji: '思う', hiragana: 'おもう', korean: '생각하다', partOfSpeech: 'verb', level: 'N4' }
+      ]
+    }
+  ]
+}

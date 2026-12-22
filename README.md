@@ -8,7 +8,30 @@
 
 - 초급 일본어 단어 퀴즈
 - 정답/힌트/오답 여부에 따른 반복 기간 관리
-- 애니메이션 명대사 모드
+- 애니메이션 명대사 모드 (애니별 진도 저장, 간격 반복 복습)
+
+## 애니메이션 추가하기
+
+1. `src/data/animations/`에 파일을 만들고 `index.js`에 등록합니다.
+2. `npm run check:data`로 검사합니다. (`npm run build`에서도 자동 실행)
+
+```js
+{
+  id: 'slam-dunk-004', // 학습 기록 키이므로 배포 후 변경 금지
+  japanese: '必ず勝利する!',
+  korean: '반드시 승리한다!',
+  character: '...', // 선택
+  ruby: [{ '必': 'かなら' }, { '勝利': 'しょうり' }],
+  words: [ // 단어 하나가 퀴즈 한 문제. N5/N4 단어만 사용
+    { kanji: '必ず', hiragana: 'かならず', korean: '반드시', partOfSpeech: 'adverb', level: 'N4' },
+    { kanji: '', hiragana: 'する', korean: '하다', partOfSpeech: 'verb', level: 'N5', exclude: ['やる'] }
+  ]
+}
+```
+
+- `kanji`/`hiragana`는 기본형으로 적고, 대사에서 활용된 형태는 `surface`에 적습니다. (`なる` → `surface: 'なれ'`)
+- 기본형의 읽는 법이 다르면 단어에 `ruby`를 따로 적습니다. (`来た` → `来る`)
+- `exclude`는 빈칸에 넣어도 말이 되는 단어를 오답 보기에서 빼는 목록입니다.
 
 ## 기술 스택
 

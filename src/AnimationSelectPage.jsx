@@ -1,9 +1,13 @@
-import { useState } from 'react'
 import './App.css'
-import { animations } from './animations'
+import { animations } from './data/animations'
+import { getAnimationItems } from './lineItems'
+import { getProgress } from './lineQuiz'
 
 function AnimationSelectPage({ onBack, onSelectAnimation }) {
-  const availableAnimations = animations.filter(anim => anim.words.length > 0)
+  const animationCards = animations.map(animation => ({
+    ...animation,
+    progress: getProgress(getAnimationItems(animation.id))
+  }))
 
   return (
     <div className="app">
@@ -20,7 +24,7 @@ function AnimationSelectPage({ onBack, onSelectAnimation }) {
           </div>
 
           <div className="animation-list">
-            {availableAnimations.map((animation) => (
+            {animationCards.map((animation) => (
               <button
                 key={animation.id}
                 onClick={() => onSelectAnimation(animation)}
@@ -32,18 +36,21 @@ function AnimationSelectPage({ onBack, onSelectAnimation }) {
                     <div className="animation-name-japanese">{animation.nameJapanese}</div>
                   </div>
                   <div className="animation-word-count">
-                    {animation.words.length}개 단어
+                    대사 {animation.lines.length}개 · 단어 {animation.progress.learned} / {animation.progress.total}
+                    {animation.progress.due > 0 && (
+                      <span className="animation-due-count">복습 {animation.progress.due}</span>
+                    )}
+                  </div>
+                  <div className="animation-progress-bar">
+                    <div
+                      className="animation-progress-fill"
+                      style={{ width: `${(animation.progress.learned / animation.progress.total) * 100}%` }}
+                    />
                   </div>
                 </div>
               </button>
             ))}
           </div>
-
-          {availableAnimations.length === 0 && (
-            <p style={{ textAlign: 'center', color: '#666', marginTop: '40px' }}>
-              준비된 애니메이션이 없습니다
-            </p>
-          )}
         </div>
       </div>
     </div>

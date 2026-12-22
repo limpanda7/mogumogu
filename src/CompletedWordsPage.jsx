@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import { vocabulary } from './vocabulary'
+import { allAnimationItems } from './lineItems'
 import { getAllWordsByInterval } from './spacedRepetition'
 import { synthesizeSpeech } from './firebase'
 
@@ -11,7 +12,7 @@ function CompletedWordsPage({ onBack }) {
 
   useEffect(() => {
     // 모든 단어를 복습주기별로 그룹화 (새 단어 제외)
-    const groups = getAllWordsByInterval(vocabulary)
+    const groups = getAllWordsByInterval([...allAnimationItems, ...vocabulary])
     const filteredGroups = groups.filter(group => group.interval !== null)
     setIntervalGroups(filteredGroups)
   }, [])
@@ -178,7 +179,7 @@ function CompletedWordsPage({ onBack }) {
   }
 
   const handleCardClick = (word) => {
-    if (selectedWord?.romaji === word.romaji) {
+    if (selectedWord === word) {
       setSelectedWord(null)
     } else {
       setSelectedWord(word)
@@ -265,7 +266,7 @@ function CompletedWordsPage({ onBack }) {
                 </h2>
                 <div className="words-grid">
                   {group.words.map((word, index) => {
-                    const isFlipped = selectedWord?.romaji === word.romaji
+                    const isFlipped = selectedWord === word
                     return (
                       <div
                         key={`${groupIndex}-${index}`}

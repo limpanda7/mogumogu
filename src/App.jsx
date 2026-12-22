@@ -8,6 +8,8 @@ import SettingsPage from './SettingsPage'
 import AnimationSelectPage from './AnimationSelectPage'
 import AnimationQuizPage from './AnimationQuizPage'
 import { selectQuizWords } from './spacedRepetition'
+import { allAnimationItems, getAnimationItems } from './lineItems'
+import { createSession } from './lineQuiz'
 import LearnedWordsCounter from './LearnedWordsCounter'
 import AppReviewModal from './AppReviewModal'
 import { isInWebView } from './utils/webView'
@@ -116,6 +118,11 @@ function App() {
 
   const handleBackFromResult = () => {
     setShowResult(false)
+    // 명대사 퀴즈 결과였다면 애니 목록으로 돌아가 진도를 보여준다.
+    if (selectedAnimation) {
+      setSelectedAnimation(null)
+      setShowAnimationSelect(true)
+    }
   }
 
   const handleBackFromCompletedWords = () => {
@@ -171,17 +178,20 @@ function App() {
 
   const handleSelectAnimation = (animation) => {
     setSelectedAnimation(animation)
+    setQuizWords(createSession(getAnimationItems(animation.id), getQuizCount()))
     setShowAnimationSelect(false)
     setShowAnimationQuiz(true)
   }
 
-  const handleAnimationQuizComplete = () => {
+  const handleAnimationQuizComplete = (completedItems) => {
     setShowAnimationQuiz(false)
-    setSelectedAnimation(null)
+    setResultQuizWords(completedItems)
+    setShowResult(true)
   }
 
   const handleBackFromAnimationQuiz = () => {
     setShowAnimationQuiz(false)
+    setSelectedAnimation(null)
     setShowAnimationSelect(true)
   }
 
@@ -223,7 +233,7 @@ function App() {
   if (showResult) {
     return (
       <>
-        <LearnedWordsCounter />
+        <LearnedWordsCounter words={selectedAnimation ? allAnimationItems : undefined} />
         <ResultPage quizWords={resultQuizWords} onBack={handleBackFromResult} />
         {renderAppReviewModal()}
       </>
@@ -253,7 +263,7 @@ function App() {
   if (showAnimationSelect) {
     return (
       <>
-        <LearnedWordsCounter />
+        <LearnedWordsCounter words={allAnimationItems} />
         <AnimationSelectPage onBack={handleBackFromAnimationSelect} onSelectAnimation={handleSelectAnimation} />
         {renderAppReviewModal()}
       </>
@@ -263,9 +273,9 @@ function App() {
   if (showAnimationQuiz && selectedAnimation) {
     return (
       <>
-        <LearnedWordsCounter />
+        <LearnedWordsCounter words={allAnimationItems} />
         <AnimationQuizPage
-          animationWords={selectedAnimation.words}
+          quizItems={quizWords}
           animationName={selectedAnimation.name}
           onComplete={handleAnimationQuizComplete}
           onBack={handleBackFromAnimationQuiz}

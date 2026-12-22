@@ -1404,6 +1404,43 @@ button {
   color: #666;
 }
 
+.animation-due-count {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #ff8c42;
+  color: white;
+  font-weight: 700;
+}
+
+.animation-progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #f0f0f0;
+  overflow: hidden;
+}
+
+.animation-progress-fill {
+  height: 100%;
+  background: #ff9a56;
+}
+
+/* 긴 대사의 후리가나가 복습 배지에 가리지 않도록 위쪽 여백 확보 */
+.example-section.line-section {
+  padding-top: 44px;
+}
+
+.line-character {
+  color: #999;
+  font-size: 14px;
+}
+
+.base-form-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #ff8c42;
+}
+
 /* 학습한 단어 수 카운터 */
 .learned-words-counter {
   position: fixed;
