@@ -40,17 +40,6 @@ export default {
       ]
     },
     {
-      id: 'slam-dunk-004',
-      japanese: '必ず勝利する!',
-      phrases: '必ず|勝利する!',
-      korean: '반드시 승리한다!',
-      ruby: [{ '必': 'かなら' }, { '勝利': 'しょうり' }],
-      words: [
-        { kanji: '必ず', hiragana: 'かならず', korean: '반드시', partOfSpeech: 'adverb', level: 'N4' },
-        { kanji: '', hiragana: 'する', korean: '하다', partOfSpeech: 'verb', level: 'N5', exclude: ['やる'] }
-      ]
-    },
-    {
       id: 'slam-dunk-005',
       japanese: 'あきらめの悪い男',
       phrases: 'あきらめの|悪い男',
@@ -60,6 +49,48 @@ export default {
       words: [
         { kanji: '悪い', hiragana: 'わるい', korean: '나쁜', partOfSpeech: 'adjective', level: 'N5' },
         { kanji: '男', hiragana: 'おとこ', korean: '남자', partOfSpeech: 'noun', level: 'N5', exclude: ['人'] }
+      ]
+    },
+    {
+      id: 'slam-dunk-006',
+      japanese: 'あきらめたらそこで試合終了ですよ',
+      phrases: 'あきらめたら|そこで|試合|終了ですよ',
+      korean: '포기하면 그 순간이 바로 시합 종료예요',
+      character: '안 감독',
+      ruby: [{ '試合': 'しあい' }, { '終了': 'しゅうりょう' }],
+      words: [
+        { kanji: '', hiragana: 'そこ', korean: '거기, 그 시점', partOfSpeech: 'noun', level: 'N5', exclude: ['ここ', 'あそこ'] },
+        { kanji: '試合', hiragana: 'しあい', korean: '시합', partOfSpeech: 'noun', level: 'N4' }
+      ]
+    },
+    {
+      id: 'slam-dunk-007',
+      japanese: 'バスケがしたいです',
+      phrases: 'バスケが|したいです',
+      korean: '농구가 하고 싶어요',
+      character: '정대만',
+      ruby: [],
+      words: [
+        {
+          kanji: '', hiragana: 'する', surface: 'したい', korean: '하다', partOfSpeech: 'verb', level: 'N5',
+          surfaceKorean: '하고 싶다',
+          choices: [
+            { kanji: '食べたい', hiragana: 'たべたい', ruby: [{ '食': 'た' }], korean: '먹고 싶다' },
+            { kanji: '飲みたい', hiragana: 'のみたい', ruby: [{ '飲': 'の' }], korean: '마시고 싶다' },
+            { kanji: '寝たい', hiragana: 'ねたい', ruby: [{ '寝': 'ね' }], korean: '자고 싶다' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'slam-dunk-008',
+      japanese: 'オレは今なんだよ',
+      phrases: 'オレは|今なんだよ',
+      korean: '난 지금입니다',
+      character: '강백호',
+      ruby: [{ '今': 'いま' }],
+      words: [
+        { kanji: '今', hiragana: 'いま', korean: '지금', partOfSpeech: 'adverb', level: 'N5' }
       ]
     }
   ]

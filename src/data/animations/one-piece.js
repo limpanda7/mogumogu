@@ -8,6 +8,7 @@ export default {
       id: 'one-piece-001',
       japanese: '遅い',
       korean: '느려.',
+      character: '루피',
       ruby: [{ '遅': 'おそ' }],
       words: [
         { kanji: '遅い', hiragana: 'おそい', korean: '느린, 늦은', partOfSpeech: 'adjective', level: 'N5' }
@@ -64,6 +65,35 @@ export default {
         { kanji: '', hiragana: 'いつ', korean: '언제', partOfSpeech: 'pronoun', level: 'N5' },
         { kanji: '死ぬ', hiragana: 'しぬ', korean: '죽다', partOfSpeech: 'verb', level: 'N5' },
         { kanji: '思う', hiragana: 'おもう', korean: '생각하다', partOfSpeech: 'verb', level: 'N4' }
+      ]
+    },
+    {
+      id: 'one-piece-005',
+      japanese: '海賊王におれはなる!',
+      phrases: '海賊王に|おれは|なる!',
+      korean: '해적왕이 될 거야, 나는!',
+      character: '루피',
+      ruby: [{ '海賊王': 'かいぞくおう' }],
+      words: [
+        { kanji: '', hiragana: 'なる', korean: '되다', partOfSpeech: 'verb', level: 'N5', exclude: ['する'] }
+      ]
+    },
+    {
+      id: 'one-piece-006',
+      japanese: '生きたい!',
+      korean: '살고 싶어!',
+      character: '로빈',
+      ruby: [{ '生': 'い' }],
+      words: [
+        {
+          kanji: '生きる', hiragana: 'いきる', surface: '生きたい', korean: '살다', partOfSpeech: 'verb', level: 'N4',
+          surfaceKorean: '살고 싶다',
+          choices: [
+            { kanji: '食べたい', hiragana: 'たべたい', ruby: [{ '食': 'た' }], korean: '먹고 싶다' },
+            { kanji: '寝たい', hiragana: 'ねたい', ruby: [{ '寝': 'ね' }], korean: '자고 싶다' },
+            { kanji: '帰りたい', hiragana: 'かえりたい', ruby: [{ '帰': 'かえ' }], korean: '돌아가고 싶다' }
+          ]
+        }
       ]
     }
   ]
