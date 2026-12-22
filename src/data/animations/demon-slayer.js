@@ -83,51 +83,6 @@ export default {
     },
     {
       id: 'demon-slayer-006',
-      japanese: '泣いていい 逃げてもいい ただ諦めるな',
-      korean: '울어도 된다. 도망쳐도 된다. 다만 포기하지 마라',
-      character: '쿠와지마 지고로',
-      ruby: [{ '泣': 'な' }, { '逃': 'に' }, { '諦': 'あきら' }],
-      words: [
-        {
-          kanji: '泣く', hiragana: 'なく', surface: '泣いて', korean: '울다', partOfSpeech: 'verb', level: 'N4',
-          surfaceKorean: '울어',
-          choices: [
-            { kanji: '書いて', hiragana: 'かいて', ruby: [{ '書': 'か' }], korean: '써' },
-            { kanji: '飲んで', hiragana: 'のんで', ruby: [{ '飲': 'の' }], korean: '마셔' },
-            { kanji: '寝て', hiragana: 'ねて', ruby: [{ '寝': 'ね' }], korean: '자' }
-          ]
-        },
-        {
-          kanji: '逃げる', hiragana: 'にげる', surface: '逃げて', korean: '도망치다', partOfSpeech: 'verb', level: 'N4',
-          surfaceKorean: '도망쳐',
-          choices: [
-            { kanji: '見せて', hiragana: 'みせて', ruby: [{ '見': 'み' }], korean: '보여줘' },
-            { kanji: '借りて', hiragana: 'かりて', ruby: [{ '借': 'か' }], korean: '빌려' },
-            { kanji: '食べて', hiragana: 'たべて', ruby: [{ '食': 'た' }], korean: '먹어' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'demon-slayer-007',
-      japanese: '弱き人を助けることは強く生まれた者の責務です',
-      korean: '약한 사람을 돕는 것은 강하게 태어난 자의 책무입니다',
-      character: '렌고쿠 루카',
-      ruby: [{ '弱': 'よわ' }, { '人': 'ひと' }, { '助': 'たす' }, { '強': 'つよ' }, { '生': 'う' }, { '者': 'もの' }, { '責務': 'せきむ' }],
-      words: [
-        {
-          kanji: '生まれる', hiragana: 'うまれる', surface: '生まれた', korean: '태어나다', partOfSpeech: 'verb', level: 'N4',
-          surfaceKorean: '태어난',
-          choices: [
-            { kanji: '忘れた', hiragana: 'わすれた', ruby: [{ '忘': 'わす' }], korean: '잊은' },
-            { kanji: '疲れた', hiragana: 'つかれた', ruby: [{ '疲': 'つか' }], korean: '지친' },
-            { kanji: '遅れた', hiragana: 'おくれた', ruby: [{ '遅': 'おく' }], korean: '늦은' }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'demon-slayer-008',
       japanese: 'うまい!',
       korean: '맛있다!',
       character: '렌고쿠 쿄쥬로',
