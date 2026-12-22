@@ -8,8 +8,7 @@ import { useSpeech } from './useSpeech'
 
 function Question({ item, isLast, speech, onNext }) {
   const { line } = item
-  const [showKanji] = useState(() => getOptionScript() === OPTION_SCRIPT.KANJI)
-  const [options] = useState(() => buildOptions(item, showKanji))
+  const [options] = useState(() => buildOptions(item, getOptionScript() === OPTION_SCRIPT.KANJI))
   const [isNew] = useState(() => isNewWord(item))
   const [isDue] = useState(() => isWordDueForReview(item))
   const [wrongKeys, setWrongKeys] = useState([])
@@ -35,11 +34,11 @@ function Question({ item, isLast, speech, onNext }) {
   }
 
   const handleSelect = (option) => {
-    const key = wordKey(option)
+    const key = option.reading
     if (hasAnswered) {
       setFlippedKeys(prev => [...prev, key])
-      speak(option.hiragana)
-    } else if (option === item) {
+      speak(option.reading)
+    } else if (option.isCorrect) {
       finish(wrongKeys.length > 0 ? ANSWER_TYPE.WRONG : getAnswerType(startTimeRef.current), true)
     } else {
       setWrongKeys(prev => [...prev, key])
@@ -69,9 +68,9 @@ function Question({ item, isLast, speech, onNext }) {
           {line.korean}
           {hasAnswered && line.character && <span className="line-character"> - {line.character}</span>}
         </div>
-        {item.surface !== wordKey(item) && (
+        {hasAnswered && item.surface !== wordKey(item) && (
           <div className="base-form-hint">
-            {hasAnswered ? `${item.surface} → 기본형 ${wordKey(item)}` : '빈칸에 들어갈 말의 기본형을 골라보세요'}
+            {item.surface} → 기본형 {wordKey(item)} ({item.korean})
           </div>
         )}
       </div>
@@ -79,8 +78,7 @@ function Question({ item, isLast, speech, onNext }) {
       <div className="options-section">
         <div className="options-container">
           {options.map(option => {
-            const key = wordKey(option)
-            const isCorrect = option === item
+            const { reading: key, isCorrect } = option
             const isFlipped = hasAnswered && (isCorrect || flippedKeys.includes(key))
             let buttonClass = 'option-button'
             if (hasAnswered && isCorrect) buttonClass += ' correct'
@@ -91,17 +89,17 @@ function Question({ item, isLast, speech, onNext }) {
                 <div className="option-card-inner">
                   <div className="option-card-front">
                     <button onClick={() => handleSelect(option)} className={buttonClass}>
-                      {showKanji ? key : option.hiragana}
+                      {option.label}
                     </button>
                   </div>
                   <div
                     className={`option-card-back ${hasAnswered && isCorrect ? 'correct' : ''}`}
-                    onClick={() => hasAnswered && speak(option.hiragana)}
+                    onClick={() => hasAnswered && speak(option.reading)}
                     style={{ cursor: hasAnswered ? 'pointer' : 'default' }}
                   >
                     <div className="option-word-info-content">
                       <span className="option-word-japanese">
-                        <JapaneseText text={wordKey(option)} ruby={option.exampleRuby} />
+                        <JapaneseText text={option.text} ruby={option.ruby} />
                       </span>
                       <div className="option-word-korean">{option.korean}</div>
                     </div>

@@ -11,7 +11,15 @@ export default {
       ruby: [{ '君': 'きみ' }],
       words: [
         { kanji: '君', hiragana: 'きみ', korean: '너, 자네', partOfSpeech: 'pronoun', level: 'N4', exclude: ['あなた'] },
-        { kanji: '', hiragana: 'なる', surface: 'なれる', korean: '되다', partOfSpeech: 'verb', level: 'N5' }
+        {
+          kanji: '', hiragana: 'なる', surface: 'なれる', korean: '되다', partOfSpeech: 'verb', level: 'N5',
+          surfaceKorean: '될 수 있다',
+          choices: [
+            { kanji: '行ける', hiragana: 'いける', ruby: [{ '行': 'い' }], korean: '갈 수 있다' },
+            { kanji: '飲める', hiragana: 'のめる', ruby: [{ '飲': 'の' }], korean: '마실 수 있다' },
+            { kanji: '話せる', hiragana: 'はなせる', ruby: [{ '話': 'はな' }], korean: '말할 수 있다' }
+          ]
+        }
       ]
     },
     {
@@ -32,7 +40,15 @@ export default {
       words: [
         { kanji: '私', hiragana: 'わたし', korean: '나', partOfSpeech: 'pronoun', level: 'N5', exclude: ['自分'] },
         // 기본형은 읽는 법이 달라서(来た=きた, 来る=くる) 단어 전용 ruby를 둔다
-        { kanji: '来る', hiragana: 'くる', surface: '来た', ruby: [{ '来': 'く' }], korean: '오다', partOfSpeech: 'verb', level: 'N5' }
+        {
+          kanji: '来る', hiragana: 'くる', surface: '来た', ruby: [{ '来': 'く' }], korean: '오다', partOfSpeech: 'verb', level: 'N5',
+          surfaceKorean: '왔다',
+          choices: [
+            { kanji: '行った', hiragana: 'いった', ruby: [{ '行': 'い' }], korean: '갔다' },
+            { kanji: '見た', hiragana: 'みた', ruby: [{ '見': 'み' }], korean: '봤다' },
+            { kanji: '食べた', hiragana: 'たべた', ruby: [{ '食': 'た' }], korean: '먹었다' }
+          ]
+        }
       ]
     }
   ]

@@ -19,7 +19,15 @@ export default {
       character: '루피',
       ruby: [{ '仲間': 'なかま' }],
       words: [
-        { kanji: '', hiragana: 'なる', surface: 'なれ', korean: '되다', partOfSpeech: 'verb', level: 'N5' }
+        {
+          kanji: '', hiragana: 'なる', surface: 'なれ', korean: '되다', partOfSpeech: 'verb', level: 'N5',
+          surfaceKorean: '되어라',
+          choices: [
+            { kanji: '行け', hiragana: 'いけ', ruby: [{ '行': 'い' }], korean: '가라' },
+            { kanji: '飲め', hiragana: 'のめ', ruby: [{ '飲': 'の' }], korean: '마셔라' },
+            { kanji: '待て', hiragana: 'まて', ruby: [{ '待': 'ま' }], korean: '기다려라' }
+          ]
+        }
       ]
     },
     {
@@ -30,7 +38,15 @@ export default {
       ruby: [{ '何': 'なに' }],
       words: [
         { kanji: '何', hiragana: 'なに', korean: '무엇', partOfSpeech: 'pronoun', level: 'N5' },
-        { kanji: '', hiragana: 'ない', surface: 'なかった', korean: '없다', partOfSpeech: 'adjective', level: 'N5' }
+        {
+          kanji: '', hiragana: 'ない', surface: 'なかった', korean: '없다', partOfSpeech: 'adjective', level: 'N5',
+          surfaceKorean: '없었다',
+          choices: [
+            { kanji: '', hiragana: 'よかった', ruby: [], korean: '좋았다' },
+            { kanji: '強かった', hiragana: 'つよかった', ruby: [{ '強': 'つよ' }], korean: '강했다' },
+            { kanji: '高かった', hiragana: 'たかかった', ruby: [{ '高': 'たか' }], korean: '높았다' }
+          ]
+        }
       ]
     },
     {

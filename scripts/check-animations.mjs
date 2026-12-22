@@ -1,6 +1,6 @@
 // 애니 명대사 데이터 검사. 사용: npm run check:data
 import { animations } from '../src/data/animations/index.js'
-import { getAnimationItems, getDistractors, wordKey } from '../src/lineItems.js'
+import { getAnimationItems, getAnswerOption, getDistractors, wordKey } from '../src/lineItems.js'
 import { splitRuby, toReading } from '../src/ruby.js'
 
 const LEVELS = ['N5', 'N4']
@@ -51,6 +51,18 @@ for (const animation of animations) {
       if (reading !== item.hiragana) fail(`후리가나(${reading})와 hiragana(${item.hiragana})가 다름`)
     }
 
+    // 활용형 문제는 오답도 같은 활용형이어야 하므로 직접 적어야 한다.
+    if (item.surface !== wordKey(item)) {
+      if (!item.surfaceKorean) fail('활용형 뜻(surfaceKorean)이 비어 있음')
+      if (!item.choices) fail(`활용형 "${item.surface}"의 오답(choices) 3개가 필요함`)
+    }
+    for (const choice of item.choices || []) {
+      if (!choice.korean) fail(`오답 "${wordKey(choice)}"의 korean이 비어 있음`)
+      if (!KANA.test(choice.hiragana) || toReading(wordKey(choice), choice.ruby) !== choice.hiragana) {
+        fail(`오답 "${wordKey(choice)}"의 후리가나와 hiragana(${choice.hiragana})가 다름`)
+      }
+    }
+
     const count = line.japanese.split(item.surface).length - 1
     if (count !== 1) {
       fail(`surface "${item.surface}"가 대사에 ${count}번 나옴 (1번이어야 빈칸을 만들 수 있음)`)
@@ -63,7 +75,8 @@ for (const animation of animations) {
     }
 
     const readings = new Set(getDistractors(item).map(word => word.hiragana))
-    if (readings.size < 3) fail(`오답 후보가 ${readings.size}개뿐임 (partOfSpeech 확인)`)
+    readings.delete(getAnswerOption(item).reading)
+    if (readings.size < 3) fail(`오답 후보가 ${readings.size}개뿐임 (partOfSpeech 또는 choices 확인)`)
   }
 
   const items = getAnimationItems(animation.id)

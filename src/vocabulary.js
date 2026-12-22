@@ -1729,7 +1729,7 @@ export const vocabulary = [
   },
   {
     kanji: '',
-    hiragana: '少し',
+    hiragana: 'すこし',
     romaji: 'sukoshi',
     korean: '조금',
     english: 'Few',
