@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import CoverArt from './CoverArt'
+import RequestModal from './RequestModal'
 import RiceBall from './RiceBall'
 import { animations } from './data/animations'
 import { allAnimationItems, getAnimationItems } from './lineItems'
@@ -28,6 +30,7 @@ function AnimationCover({ animation, onClick }) {
 
 function HomePage({ onSelectAnimation, onShowCompletedWords, onShowSettings }) {
   const { learned, total } = getProgress(allAnimationItems)
+  const [showRequest, setShowRequest] = useState(false)
 
   return (
     <div className="screen home-screen">
@@ -45,7 +48,10 @@ function HomePage({ onSelectAnimation, onShowCompletedWords, onShowSettings }) {
         {animations.map(animation => (
           <AnimationCover key={animation.id} animation={animation} onClick={() => onSelectAnimation(animation)} />
         ))}
-        <div className="cover-coming">다음 작품<br />준비 중</div>
+        <button onClick={() => setShowRequest(true)} className="cover-request">
+          <span className="cover-request-plus" aria-hidden="true">+</span>
+          보고 싶은 애니<br />신청하기
+        </button>
       </div>
 
       {!isInWebView() && (
@@ -63,6 +69,8 @@ function HomePage({ onSelectAnimation, onShowCompletedWords, onShowSettings }) {
         <button onClick={onShowCompletedWords}>공부한 단어</button>
         <button onClick={onShowSettings}>설정</button>
       </nav>
+
+      {showRequest && <RequestModal onClose={() => setShowRequest(false)} />}
     </div>
   )
 }

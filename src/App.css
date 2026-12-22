@@ -177,7 +177,7 @@
 }
 
 .cover,
-.cover-coming {
+.cover-request {
   position: relative;
   height: 238px;
   border: 3px solid var(--ink);
@@ -321,15 +321,31 @@
   .cover-meta { font-size: 13px; letter-spacing: -0.04em; }
 }
 
-.cover-coming {
+.cover-request {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 12px;
   border-color: #77776f;
   border-style: dashed;
-  color: #55554e;
-  font-size: 16px;
+  background: none;
+  font-size: 17px;
   text-align: center;
+}
+
+.cover-request:active {
+  background: #fff;
+}
+
+.cover-request-plus {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 30px;
+  line-height: 40px;
 }
 
 .app-install-banner {
@@ -994,6 +1010,10 @@
   font-size: 16px;
   font-weight: 500;
   resize: vertical;
+}
+
+textarea.feedback-textarea {
+  display: block;
 }
 
 .review-modal {

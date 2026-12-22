@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react'
 import PageHeader from './PageHeader'
 import { resetMasteryData } from './spacedRepetition'
 import { getOptionScript, OPTION_SCRIPT, saveOptionScript } from './optionScript'
-import { httpsCallable } from 'firebase/functions'
-import { functions } from './firebase'
+import { sendFeedback } from './feedback'
 
 const STORAGE_KEY = 'mogumogu_quiz_count'
 const MIN_QUIZ_COUNT = 5
@@ -61,11 +60,7 @@ function SettingsPage({ onBack }) {
 
     setIsSending(true)
     try {
-      const sendFeedback = httpsCallable(functions, 'sendFeedback')
-      await sendFeedback({
-        title: feedbackTitle,
-        content: feedbackContent
-      })
+      await sendFeedback(feedbackTitle, feedbackContent)
       alert('의견이 성공적으로 전송되었습니다. 감사합니다!')
       setFeedbackTitle('')
       setFeedbackContent('')
