@@ -6,9 +6,11 @@ import ResultPage from './ResultPage'
 import CompletedWordsPage from './CompletedWordsPage'
 import SettingsPage from './SettingsPage'
 import AppReviewModal from './AppReviewModal'
+import TutorialModal from './TutorialModal'
 import { getAnimationItems } from './lineItems'
 import { createSession } from './lineQuiz'
 import { shouldAskAppReview } from './spacedRepetition'
+import { isTutorialSeen, markTutorialSeen } from './tutorial'
 
 const SCREEN = { HOME: 'home', QUIZ: 'quiz', RESULT: 'result', COMPLETED: 'completed', SETTINGS: 'settings' }
 const REVIEW_SHOWN_KEY = 'mogumogu_app_review_shown'
@@ -21,6 +23,7 @@ function App() {
   const [animation, setAnimation] = useState(null)
   const [quizItems, setQuizItems] = useState([])
   const [showAppReviewModal, setShowAppReviewModal] = useState(needsReviewModal)
+  const [showTutorial, setShowTutorial] = useState(() => !isTutorialSeen())
 
   // 단어를 충분히 학습했을 때 spacedRepetition에서 보내는 앱 리뷰 요청
   useEffect(() => {
@@ -35,6 +38,12 @@ function App() {
     setAnimation(selected)
     setQuizItems(createSession(getAnimationItems(selected.id), getQuizCount()))
     setScreen(SCREEN.QUIZ)
+  }
+
+  const closeTutorial = () => {
+    setShowTutorial(false)
+    markTutorialSeen()
+    setScreen(SCREEN.HOME)
   }
 
   const closeAppReviewModal = () => {
@@ -61,8 +70,9 @@ function App() {
       )}
       {screen === SCREEN.RESULT && <ResultPage quizWords={quizItems} onBack={goHome} />}
       {screen === SCREEN.COMPLETED && <CompletedWordsPage onBack={goHome} />}
-      {screen === SCREEN.SETTINGS && <SettingsPage onBack={goHome} />}
-      {showAppReviewModal && (
+      {screen === SCREEN.SETTINGS && <SettingsPage onBack={goHome} onShowTutorial={() => setShowTutorial(true)} />}
+      {showTutorial && <TutorialModal onClose={closeTutorial} />}
+      {showAppReviewModal && !showTutorial && (
         <AppReviewModal onConfirm={closeAppReviewModal} onCancel={closeAppReviewModal} />
       )}
     </>

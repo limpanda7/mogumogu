@@ -1,24 +1,19 @@
 import { useState, useEffect } from 'react'
+import OptionScriptPicker from './OptionScriptPicker'
 import PageHeader from './PageHeader'
 import { resetMasteryData } from './spacedRepetition'
-import { getOptionScript, OPTION_SCRIPT, saveOptionScript } from './optionScript'
 import { sendFeedback } from './feedback'
 
 const STORAGE_KEY = 'mogumogu_quiz_count'
 const MIN_QUIZ_COUNT = 5
 const MAX_QUIZ_COUNT = 50
 const QUIZ_COUNT_STEP = 5
-const OPTION_SCRIPT_LABELS = [
-  [OPTION_SCRIPT.HIRAGANA, '히라가나'],
-  [OPTION_SCRIPT.KANJI, '한자']
-]
 
-function SettingsPage({ onBack }) {
+function SettingsPage({ onBack, onShowTutorial }) {
   const [quizCount, setQuizCount] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
     return saved ? parseInt(saved, 10) : 10
   })
-  const [optionScript, setOptionScript] = useState(getOptionScript)
   const [showFeedbackModal, setShowFeedbackModal] = useState(false)
   const [feedbackTitle, setFeedbackTitle] = useState('')
   const [feedbackContent, setFeedbackContent] = useState('')
@@ -38,11 +33,6 @@ function SettingsPage({ onBack }) {
     if (quizCount < MAX_QUIZ_COUNT) {
       setQuizCount(prev => Math.min(MAX_QUIZ_COUNT, prev + QUIZ_COUNT_STEP))
     }
-  }
-
-  const handleOptionScriptChange = (script) => {
-    saveOptionScript(script)
-    setOptionScript(script)
   }
 
   const handleResetMasteryData = () => {
@@ -88,21 +78,12 @@ function SettingsPage({ onBack }) {
         </div>
         <div className="settings-item">
           <span>퀴즈 보기 표기</span>
-          <div className="segmented">
-            {OPTION_SCRIPT_LABELS.map(([script, label]) => (
-              <button
-                key={script}
-                onClick={() => handleOptionScriptChange(script)}
-                aria-pressed={optionScript === script}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <OptionScriptPicker />
         </div>
       </div>
 
       <button onClick={() => setShowFeedbackModal(true)} className="ink-button">의견 보내기</button>
+      <button onClick={onShowTutorial} className="text-button">사용법 다시 보기</button>
       <button onClick={handleResetMasteryData} className="text-button danger">학습 데이터 초기화</button>
 
       {/* 의견보내기 모달 */}
