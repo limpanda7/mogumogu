@@ -1,0 +1,33 @@
+# main에 푸시하면 실서비스, claude/ 브랜치에 푸시하면 미리보기 주소로 배포한다.
+# Hosting만 배포하며 Cloud Functions는 건드리지 않는다.
+name: Deploy Hosting
+
+on:
+  push:
+    branches: [main, 'claude/**']
+
+permissions:
+  contents: read
+  checks: write # 배포 주소를 커밋 체크에 표시
+
+concurrency:
+  group: hosting-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MOGUMOGU_JP }}
+          projectId: mogumogu-jp
+          channelId: ${{ github.ref == 'refs/heads/main' && 'live' || 'preview' }}
