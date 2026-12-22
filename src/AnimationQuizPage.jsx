@@ -10,7 +10,7 @@ import { useSpeech } from './useSpeech'
 // 대사가 길수록 말풍선 글자를 줄인다.
 const getLineSize = (text) => {
   if (text.length <= 16) return 'short'
-  return text.length <= 30 ? 'medium' : 'long'
+  return text.length <= 24 ? 'medium' : 'long'
 }
 
 function LineText({ item, blank }) {

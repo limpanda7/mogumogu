@@ -503,7 +503,7 @@
 .line-text {
   position: relative;
   font-size: 30px;
-  line-height: 1.75;
+  line-height: 1.9;
   text-align: center;
   min-width: 0;
   max-width: 100%;
@@ -522,13 +522,17 @@
 .line-text .blank {
   display: inline-block;
   width: 3.2em;
-  height: 1.35em;
+  height: 1.15em;
   border: 3px dashed var(--ink);
   border-radius: 8px;
   background: var(--accent-pale);
   color: transparent;
   line-height: 1;
-  vertical-align: middle;
+  vertical-align: -0.1em;
+}
+
+.line-text.long .blank {
+  width: 2.6em;
 }
 
 .line-text .highlighted-word {
