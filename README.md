@@ -39,3 +39,12 @@
 - React 19 + Vite
 - Firebase (Hosting, Cloud Functions)
 - Google Cloud Text-to-Speech (Functions)
+
+## 배포
+
+GitHub Actions(`.github/workflows/deploy-hosting.yml`)가 Hosting을 배포합니다.
+
+- `claude/` 브랜치에 푸시: 미리보기 주소 (커밋의 체크에 표시)
+- `main`에 푸시: 실서비스
+
+Cloud Functions는 자동 배포하지 않습니다.
