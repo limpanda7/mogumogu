@@ -1,7 +1,7 @@
 // 애니 명대사 데이터 검사. 사용: npm run check:data
 import { animations } from '../src/data/animations/index.js'
 import { getAnimationItems, getAnswerOption, getDistractors, wordKey } from '../src/lineItems.js'
-import { getPhrases, splitRuby, toReading } from '../src/ruby.js'
+import { getPhrases, getSpeech, splitRuby, toReading } from '../src/ruby.js'
 
 const MAX_PHRASE = 11
 const LEVELS = ['N5', 'N4']
@@ -33,6 +33,7 @@ for (const animation of animations) {
     const segments = splitRuby(line.japanese, line.ruby)
     const phrases = getPhrases(line)
     if (phrases.join('') !== line.japanese) fail(`phrases "${line.phrases}"가 대사와 다름`)
+    if (toReading(getSpeech(line), line.ruby) !== toReading(line.japanese, line.ruby)) fail(`speech "${line.speech}"의 읽기가 대사와 다름`)
     let edge = 0
     for (const phrase of phrases) {
       if (phrase.trim().length > MAX_PHRASE) fail(`"${phrase}"가 너무 김. phrases에 | 로 끊을 위치를 적을 것`)

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import JapaneseText from './JapaneseText'
-import { getPhrases } from './ruby'
+import { getPhrases, getSpeech } from './ruby'
 import RiceBall from './RiceBall'
 import { BackButton } from './PageHeader'
 import { buildOptions, wordKey } from './lineItems'
@@ -79,7 +79,7 @@ function Question({ item, isLast, speech, onNext }) {
 
   useEffect(() => {
     startTimeRef.current = Date.now()
-    preload(line.japanese)
+    preload(getSpeech(line))
   }, [line, preload])
 
   const finish = (answerType, gaveUp) => {
@@ -91,7 +91,7 @@ function Question({ item, isLast, speech, onNext }) {
     }
     setResult({ gaveUp, reviewMessage })
     window.scrollTo(0, 0)
-    speak(line.japanese)
+    speak(getSpeech(line))
   }
 
   const handleSelect = (option) => {
@@ -129,7 +129,7 @@ function Question({ item, isLast, speech, onNext }) {
   const answer = options.find(option => option.isCorrect)
   return (
     <>
-      <AnswerPanel item={item} gaveUp={result.gaveUp} onSpeak={() => speak(line.japanese)} />
+      <AnswerPanel item={item} gaveUp={result.gaveUp} onSpeak={() => speak(getSpeech(line))} />
       <div className="answer-info">
         <button onClick={() => speak(answer.reading)} className="answer-word">
           <RiceBall size={52} mood={result.gaveUp ? 'think' : 'happy'} />

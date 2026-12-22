@@ -73,6 +73,7 @@ export default {
       id: 'jujutsu-kaisen-006',
       japanese: '後は頼みます',
       phrases: '後は|頼みます',
+      speech: 'あとは頼みます',
       korean: '뒤를 부탁합니다',
       character: '나나미 켄토',
       ruby: [{ '後': 'あと' }, { '頼': 'たの' }],

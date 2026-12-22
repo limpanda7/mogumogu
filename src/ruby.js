@@ -20,5 +20,8 @@ export const splitRuby = (text, ruby = []) => {
 export const toReading = (text, ruby) =>
   splitRuby(text, ruby).map(segment => segment.reading ?? segment.text).join('')
 
+// 음성으로 읽을 텍스트. 한자를 잘못 읽는 대사는 speech에 그 부분만 히라가나로 적는다.
+export const getSpeech = (line) => line.speech || line.japanese
+
 // 대사를 줄바꿈해도 되는 단위로 나눈다. phrases 형식: '心は|どこまでも|強く|なれる'
 export const getPhrases = (line) => (line.phrases || line.japanese).split('|')
