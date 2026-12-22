@@ -43,9 +43,16 @@ function AnswerPanel({ item, gaveUp, onSpeak }) {
   const { line } = item
   return (
     <section className={`panel answer-panel ${gaveUp ? 'gave-up' : ''}`}>
-      <div className="burst">
+      {!gaveUp && (
+        <svg aria-hidden="true" className="rice-grains" viewBox="0 0 346 370" preserveAspectRatio="none">
+          <g fill="#fff" stroke="#17171C" strokeWidth="3">
+            <ellipse cx="22" cy="96" rx="13" ry="7.5" transform="rotate(-35 22 96)" /><ellipse cx="12" cy="178" rx="13" ry="7.5" transform="rotate(20 12 178)" /><ellipse cx="30" cy="262" rx="13" ry="7.5" transform="rotate(65 30 262)" /><ellipse cx="16" cy="330" rx="13" ry="7.5" transform="rotate(-20 16 330)" /><ellipse cx="84" cy="352" rx="13" ry="7.5" transform="rotate(35 84 352)" /><ellipse cx="150" cy="24" rx="13" ry="7.5" transform="rotate(15 150 24)" /><ellipse cx="208" cy="14" rx="13" ry="7.5" transform="rotate(-40 208 14)" /><ellipse cx="300" cy="352" rx="13" ry="7.5" transform="rotate(-30 300 352)" /><ellipse cx="334" cy="276" rx="13" ry="7.5" transform="rotate(50 334 276)" /><ellipse cx="322" cy="200" rx="13" ry="7.5" transform="rotate(-15 322 200)" /><ellipse cx="338" cy="118" rx="13" ry="7.5" transform="rotate(30 338 118)" /><ellipse cx="226" cy="358" rx="13" ry="7.5" transform="rotate(10 226 358)" /><ellipse cx="92" cy="20" rx="13" ry="7.5" transform="rotate(70 92 20)" />
+          </g>
+        </svg>
+      )}
+      <div className="cloud">
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <polygon points="98.8,54.4 90.8,61.1 92.6,71.1 84.0,74.6 82.9,85.9 71.6,83.4 68.3,97.0 57.5,88.3 50.1,99.5 42.4,89.8 32.9,94.5 27.6,85.0 17.6,85.7 17.2,74.0 5.1,72.5 11.3,60.7 0.3,54.7 8.6,46.4 3.8,37.0 11.7,31.7 11.7,21.2 21.9,20.4 23.7,7.7 35.4,13.8 40.6,0.6 49.9,10.4 58.8,2.4 65.3,11.6 75.0,9.5 78.3,20.0 89.3,20.2 86.2,32.5 98.5,36.1 90.6,46.3" fill="#fff" stroke="#17171C" strokeWidth="5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <path d="M93.1 58.5A12.5 12.5 0 0 1 84.1 77.1A12.5 12.5 0 0 1 67.3 89.5A12.5 12.5 0 0 1 46.5 92.9A12.5 12.5 0 0 1 26.5 86.4A12.5 12.5 0 0 1 11.9 71.6A12.5 12.5 0 0 1 6.0 51.8A12.5 12.5 0 0 1 10.2 31.6A12.5 12.5 0 0 1 23.5 15.7A12.5 12.5 0 0 1 42.9 7.6A12.5 12.5 0 0 1 63.9 9.2A12.5 12.5 0 0 1 81.7 20.2A12.5 12.5 0 0 1 92.2 38.0A12.5 12.5 0 0 1 93.1 58.5z" fill="#fff" stroke="#17171C" strokeWidth="5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </svg>
         <LineText item={item} />
       </div>
