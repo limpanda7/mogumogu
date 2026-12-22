@@ -142,17 +142,15 @@ export const saveWordMasteryData = (word, masteryData) => {
   allMasteryData[wordKey] = masteryData
   localStorage.setItem(STORAGE_KEY, JSON.stringify(allMasteryData))
 
-  // localStorage에 저장된 word mastery의 단어 개수 체크
-  const savedWordCount = Object.keys(allMasteryData).length
-  console.log(`[Word Mastery] 저장된 단어 개수: ${savedWordCount}`)
-
-  // 단어 개수가 20개 이상이고 웹뷰일 때 앱 리뷰 모달 이벤트 발생
-  if (savedWordCount >= 20 && isInWebView()) {
-    const event = new CustomEvent('showAppReviewModal', {
-      detail: { wordCount: savedWordCount }
-    })
-    window.dispatchEvent(event)
+  if (shouldAskAppReview()) {
+    window.dispatchEvent(new CustomEvent('showAppReviewModal'))
   }
+}
+
+// 앱(웹뷰)에서 20문제 이상 풀었는지 (기존 N5 기록도 포함)
+export const shouldAskAppReview = () => {
+  const allMasteryData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')
+  return Object.keys(allMasteryData).length >= 20 && isInWebView()
 }
 
 // 정답 패턴에 따른 복습 간격 업데이트

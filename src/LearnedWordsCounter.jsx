@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react'
-import { vocabulary } from './vocabulary'
+import { allAnimationItems } from './lineItems'
 import { getLearnedWordsCount } from './spacedRepetition'
 
-function LearnedWordsCounter({ words = vocabulary }) {
+function LearnedWordsCounter() {
   const [learnedCount, setLearnedCount] = useState(0)
-  const totalCount = words.length
+  const totalCount = allAnimationItems.length
 
   useEffect(() => {
     // 학습한 단어 수 계산 및 업데이트
     const updateLearnedCount = () => {
-      setLearnedCount(getLearnedWordsCount(words))
+      setLearnedCount(getLearnedWordsCount(allAnimationItems))
     }
 
     // 초기 로드 시 계산
@@ -29,7 +29,7 @@ function LearnedWordsCounter({ words = vocabulary }) {
       window.removeEventListener('storage', handleStorageChange)
       clearInterval(interval)
     }
-  }, [words])
+  }, [])
 
   return (
     <div className="learned-words-counter">

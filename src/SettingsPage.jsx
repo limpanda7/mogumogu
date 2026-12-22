@@ -117,7 +117,7 @@ function SettingsPage({ onBack }) {
               </div>
             </div>
             <div className="settings-item-simple">
-              <span className="settings-label">명대사 퀴즈 보기</span>
+              <span className="settings-label">퀴즈 보기 표기</span>
               <div className="option-script-control">
                 {OPTION_SCRIPT_LABELS.map(([script, label]) => (
                   <button
