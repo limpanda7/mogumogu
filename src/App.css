@@ -569,17 +569,15 @@
 }
 
 .answer-panel {
-  background: #ffc629;
+  background: var(--accent);
 }
 
+/* 집중선 */
 .answer-panel::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#ff9a2f 3.2px, transparent 3.6px);
-  background-size: 13px 13px;
-  -webkit-mask-image: linear-gradient(200deg, transparent 25%, #000 90%);
-  mask-image: linear-gradient(200deg, transparent 25%, #000 90%);
+  inset: -40%;
+  background: repeating-conic-gradient(from 3deg, var(--ink) 0deg 1.6deg, transparent 1.6deg 5deg, #fff 5deg 7.4deg, transparent 7.4deg 11deg);
 }
 
 .answer-panel.gave-up {
@@ -587,17 +585,11 @@
 }
 
 .answer-panel.gave-up::before {
-  background-image: radial-gradient(#b9b9b0 3.2px, transparent 3.6px);
+  inset: 0;
+  background: radial-gradient(#b9b9b0 3.2px, transparent 3.6px) 0 0 / 13px 13px;
 }
 
-.rice-grains {
-  position: absolute;
-  inset: 0 0 50px;
-  width: 100%;
-  height: calc(100% - 50px);
-}
-
-.cloud {
+.burst {
   position: relative;
   display: flex;
   flex: 1;
@@ -608,7 +600,7 @@
   animation: pop 0.3s cubic-bezier(0.2, 1.6, 0.5, 1);
 }
 
-.cloud > svg {
+.burst > svg {
   position: absolute;
   inset: 0;
   width: 100%;

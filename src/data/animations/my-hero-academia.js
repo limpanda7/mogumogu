@@ -2,7 +2,7 @@ export default {
   id: 'my-hero-academia',
   name: '나의 히어로 아카데미아',
   nameJapanese: 'ヒロアカ',
-  cover: { color: '#FF86AE', ink: '#17171C', art: 'bolt' },
+  cover: { color: '#FF86AE', ink: '#17171C', art: 'burst' },
   lines: [
     {
       id: 'my-hero-academia-001',
