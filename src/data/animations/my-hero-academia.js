@@ -36,12 +36,14 @@ export default {
     },
     {
       id: 'my-hero-academia-003',
-      japanese: '私が来た！',
-      phrases: '私が|来た！',
-      korean: '내가 왔다!',
+      japanese: 'もう大丈夫！私が来た！',
+      phrases: 'もう|大丈夫！|私が|来た！',
+      korean: '이제 괜찮아! 내가 왔다!',
       character: '올마이트',
-      ruby: [{ '私': 'わたし' }, { '来': 'き' }],
+      ruby: [{ '大丈夫': 'だいじょうぶ' }, { '私': 'わたし' }, { '来': 'き' }],
       words: [
+        { kanji: '', hiragana: 'もう', korean: '이제, 벌써', partOfSpeech: 'adverb', level: 'N5', exclude: ['まだ', '今'] },
+        { kanji: '大丈夫', hiragana: 'だいじょうぶ', korean: '괜찮아', partOfSpeech: 'adjective', level: 'N5', exclude: ['いい'] },
         { kanji: '私', hiragana: 'わたし', korean: '나', partOfSpeech: 'pronoun', level: 'N5', exclude: ['自分'] },
         // 기본형은 읽는 법이 달라서(来た=きた, 来る=くる) 단어 전용 ruby를 둔다
         {
@@ -51,6 +53,25 @@ export default {
             { kanji: '行った', hiragana: 'いった', ruby: [{ '行': 'い' }], korean: '갔다' },
             { kanji: '見た', hiragana: 'みた', ruby: [{ '見': 'み' }], korean: '봤다' },
             { kanji: '食べた', hiragana: 'たべた', ruby: [{ '食': 'た' }], korean: '먹었다' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'my-hero-academia-004',
+      japanese: 'ここで俺は1番になってやる',
+      phrases: 'ここで|俺は|1番に|なってやる',
+      korean: '여기서 난 1등이 되고 말겠어',
+      character: '바쿠고 카츠키',
+      ruby: [{ '俺': 'おれ' }, { '1番': 'いちばん' }],
+      words: [
+        { kanji: '', hiragana: 'ここ', korean: '여기', partOfSpeech: 'noun', level: 'N5', exclude: ['そこ', 'あそこ'] },
+        {
+          kanji: '1番', hiragana: 'いちばん', korean: '1등, 첫 번째', partOfSpeech: 'noun', level: 'N5',
+          choices: [
+            { kanji: '先生', hiragana: 'せんせい', ruby: [{ '先生': 'せんせい' }], korean: '선생님' },
+            { kanji: '友達', hiragana: 'ともだち', ruby: [{ '友達': 'ともだち' }], korean: '친구' },
+            { kanji: '大人', hiragana: 'おとな', ruby: [{ '大人': 'おとな' }], korean: '어른' }
           ]
         }
       ]
