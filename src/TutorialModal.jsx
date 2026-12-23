@@ -78,7 +78,7 @@ const STEPS = [
   { title: '빈칸을 채워요', text: '한국어 뜻을 보고 빈칸에 들어갈 말을 골라요. 모르겠으면 "모르겠어요"를 눌러도 괜찮아요.', Demo: QuizDemo },
   { title: '누르면 발음이 나와요', text: '정답 화면의 단어는 모두 눌러볼 수 있어요. 틀린 보기도요. 지금 눌러보세요!', Demo: SpeechDemo },
   { title: '잊을 때쯤 다시 나와요', text: '맞힐수록 복습 간격이 길어져요. 표지에 "복습"이 뜨면 다시 풀 때예요.', Demo: ReviewDemo },
-  { title: '보기 표기를 골라요', text: '히라가나와 한자 중 편한 쪽으로 풀어요. 기본은 히라가나이고, 설정에서 언제든 바꿀 수 있어요.', Demo: ScriptDemo }
+  { title: '보기 표기를 골라요', text: '히라가나와 한자 중 편한 쪽으로 풀어요. 설정에서 언제든 바꿀 수 있어요.', Demo: ScriptDemo }
 ]
 
 function TutorialModal({ onClose }) {
