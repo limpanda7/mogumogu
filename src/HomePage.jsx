@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import CoverArt from './CoverArt'
+import OrderModal from './OrderModal'
 import RequestModal from './RequestModal'
 import RiceBall from './RiceBall'
-import { animations } from './data/animations'
+import { getOrderedAnimations, saveAnimationOrder } from './animationOrder'
 import { allAnimationItems, getAnimationItems } from './lineItems'
 import { getProgress } from './lineQuiz'
 import { isInWebView } from './utils/webView'
@@ -31,6 +32,13 @@ function AnimationCover({ animation, onClick }) {
 function HomePage({ onSelectAnimation, onShowCompletedWords, onShowSettings }) {
   const { learned, total } = getProgress(allAnimationItems)
   const [showRequest, setShowRequest] = useState(false)
+  const [animations, setAnimations] = useState(getOrderedAnimations)
+  const [showOrder, setShowOrder] = useState(false)
+
+  const handleReorder = (ordered) => {
+    setAnimations(ordered)
+    saveAnimationOrder(ordered)
+  }
 
   return (
     <div className="screen home-screen">
@@ -43,6 +51,8 @@ function HomePage({ onSelectAnimation, onShowCompletedWords, onShowSettings }) {
         <RiceBall size={92} mood="happy" />
         <p>오늘은 어떤 명대사를<br />꼭꼭 씹어볼까?</p>
       </div>
+
+      <button onClick={() => setShowOrder(true)} className="order-open">순서 바꾸기</button>
 
       <div className="covers">
         {animations.map(animation => (
@@ -70,6 +80,9 @@ function HomePage({ onSelectAnimation, onShowCompletedWords, onShowSettings }) {
         <button onClick={onShowSettings}>설정</button>
       </nav>
 
+      {showOrder && (
+        <OrderModal animations={animations} onChange={handleReorder} onClose={() => setShowOrder(false)} />
+      )}
       {showRequest && <RequestModal onClose={() => setShowRequest(false)} />}
     </div>
   )
